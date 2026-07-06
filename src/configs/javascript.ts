@@ -374,9 +374,6 @@ export const javascript: Config[] = [
       /** 🔧使用 Set#size 直接获得数量而不是先转换为 Array 再读取 Array#length */
       'unicorn/prefer-set-size': 'warn',
 
-      /** 🔧Prefer using the `String.raw` tag to avoid escaping `\` */
-      'unicorn/prefer-string-raw': 'warn',
-
       /** 🔧偏好使用 string.slice 而不是 string.substring / string.substr */
       'unicorn/prefer-string-slice': 'warn',
 
