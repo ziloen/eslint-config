@@ -220,13 +220,11 @@ export const javascript: Config[] = [
         allowNamed: false,
       }],
 
-      /** 🔧更好的正则 */
-      'unicorn/better-regex': ['warn', {
-        sortCharacterClasses: false,
-      }],
-
       /** Error 应有错误信息 */
       'unicorn/error-message': 'warn',
+
+      /** 🔧移除不必要的 else 块 (if return 后不需要 else) */
+      'unicorn/no-useless-else': 'warn',
 
       /**
        * use `Array#toReversed()` instead of `Array#reverse()`
@@ -271,6 +269,9 @@ export const javascript: Config[] = [
       /** 🔧去除多余的 `await` */
       'unicorn/no-unnecessary-await': 'off',
 
+      /** 🔧禁用 splice（原地修改），偏好 toSpliced() 或 slice() */
+      'unicorn/no-array-splice': 'warn',
+
       /** 禁止令人迷惑的数组解构 */
       'unicorn/no-unreadable-array-destructuring': 'error',
 
@@ -279,6 +280,9 @@ export const javascript: Config[] = [
 
       /** 🔧去除多余的 `Promise.resove/reject` */
       'unicorn/no-useless-promise-resolve-reject': 'warn',
+
+      /** 🔧检测 switch case 中不必要的 break 和空 case */
+      'unicorn/no-useless-switch-case': 'warn',
 
       /** 🔧去除多余的 `...` */
       'unicorn/no-useless-spread': 'warn',
@@ -316,6 +320,9 @@ export const javascript: Config[] = [
       /** 使用 `Blob#arrayBuffer()` 和 `Blob#text()` */
       'unicorn/prefer-blob-reading-methods': 'warn',
 
+      /** 🔧函数中可以直接返回 Boolean 表达式代替 if/else return true/false */
+      'unicorn/prefer-boolean-return': 'warn',
+
       /**  */
       'unicorn/prefer-code-point': 'warn',
 
@@ -324,7 +331,7 @@ export const javascript: Config[] = [
 
       /** 🔧使用 HTML#dataset 而不是直接操作 attribute `data-*` */
       // setAttribute 有时更清晰，不限制此偏好
-      'unicorn/prefer-dom-node-dataset': 'off',
+      'unicorn/dom-node-dataset': 'off',
 
       /** 🔧使用 Node#remove 代替 node.parentNode.removeChild() */
       'unicorn/prefer-dom-node-remove': 'warn',
@@ -334,8 +341,11 @@ export const javascript: Config[] = [
 
       /** 🔧使用 export...from 如果导入导出未使用 */
       'unicorn/prefer-export-from': ['warn', {
-        ignoreUsedVariables: true,
+        checkUsedVariables: false,
       }],
+
+      /** 🔧使用 if return 替代 if else (early return 模式) */
+      'unicorn/prefer-early-return': 'warn',
 
       /** 🔧使用 Array#includes 代替 indexOf / some 代替存在性检查 */
       'unicorn/prefer-includes': 'warn',
