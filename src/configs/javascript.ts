@@ -143,6 +143,16 @@ export const javascript: Config[] = [
       /** 令人混淆的 window 上的变量 */
       'no-restricted-globals': ['error', 'event', 'name', 'length', 'status'],
 
+      /**
+       * 使用 namespace import 会导致 module graph 性能下降。
+       * 
+       * ban value namespace imports, except import defer; allow type-only namespace imports
+       */
+      'no-restricted-syntax': ['error', {
+        selector: "ImportDeclaration:not([phase='defer']):not([importKind='type']) > ImportNamespaceSpecifier",
+        message: 'Use named imports instead of value namespace imports. If namespace reflection is required (e.g. Object.keys(namespace)), disable this rule locally.',
+      }],
+
       /** @deprecated 禁止不必要的 await */
       'no-return-await': 'off',
 
