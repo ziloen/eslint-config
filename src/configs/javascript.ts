@@ -217,6 +217,39 @@ export const javascript: Config[] = [
     },
   },
   {
+    name: 'javascript/max-lines',
+    files: ['**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts'],
+    rules: {
+      /** 文件最大行数 */
+      'max-lines': ['warn', {
+        max: 600,
+        skipBlankLines: true,
+        skipComments: true,
+      }],
+    },
+  },
+  {
+    name: 'javascript/max-lines/test',
+    files: [
+      '**/*.{test,spec}.{js,jsx,ts,tsx,mts,cts}',
+      '**/{test,tests,__tests__}/**/*.{js,jsx,ts,tsx,mts,cts}',
+    ],
+    rules: {
+      'max-lines': ['warn', {
+        max: 1500,
+        skipBlankLines: true,
+        skipComments: true,
+      }],
+    },
+  },
+  {
+    name: 'javascript/max-lines/dts',
+    files: ['**/*.d.ts'],
+    rules: {
+      'max-lines': 'off',
+    },
+  },
+  {
     name: 'unicorn/overrides',
     plugins: {
       // https://github.com/sindresorhus/eslint-plugin-unicorn

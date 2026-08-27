@@ -26,11 +26,11 @@
     "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^5.10.0",
     "eslint-plugin-regexp": "^3.2.0",
-    "eslint-plugin-unicorn": "^72.0.0",
+    "eslint-plugin-unicorn": "^73.0.0",
     "eslint-plugin-vue": "^10.10.0",
     "eslint-plugin-ziloen": "^0.1.21",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.67.0"
+    "typescript-eslint": "8.68.0"
   },
   "devDependencies": {
     "@types/eslint": "^9.6.1",
@@ -38,7 +38,7 @@
     "@types/react": "^19.2.18",
     "bumpp": "^12.2.1",
     "cross-env": "^10.1.0",
-    "eslint": "^10.8.1",
+    "eslint": "^10.9.1",
     "react": "^19.2.8",
     "tsdown": "0.22.14",
     "vue": "^3.5.41"
