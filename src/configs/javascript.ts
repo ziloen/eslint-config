@@ -49,6 +49,9 @@ export const javascript: Config[] = [
       /** 禁止定义块作用域外的访问 var 变量 */
       'block-scoped-var': 'error',
 
+      /** 限制复杂度 */
+      complexity: ['error', 15],
+
       /** 派生 class 必须要有 super() */
       'constructor-super': 'error',
 
