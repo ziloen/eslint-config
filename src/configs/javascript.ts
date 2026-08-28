@@ -1,5 +1,6 @@
 import js from '@eslint/js'
 import * as regexpPlugin from 'eslint-plugin-regexp'
+import sonarjs from 'eslint-plugin-sonarjs'
 import { default as pluginUnicorn } from 'eslint-plugin-unicorn'
 import type { Config } from 'eslint/config'
 
@@ -50,7 +51,7 @@ export const javascript: Config[] = [
       'block-scoped-var': 'error',
 
       /** 限制复杂度 */
-      complexity: ['error', 15],
+      complexity: 'error',
 
       /** 派生 class 必须要有 super() */
       'constructor-super': 'error',
@@ -253,12 +254,14 @@ export const javascript: Config[] = [
     },
   },
   {
-    name: 'unicorn/overrides',
+    name: 'javascript/plugins',
     plugins: {
       // https://github.com/sindresorhus/eslint-plugin-unicorn
       unicorn: pluginUnicorn,
       // https://github.com/ota-meshi/eslint-plugin-regexp
       regexp: regexpPlugin,
+      // https://github.com/SonarSource/SonarJS
+      sonarjs,
     },
     rules: {
       'regexp/no-unused-capturing-group': ['error', {
@@ -266,7 +269,8 @@ export const javascript: Config[] = [
         allowNamed: false,
       }],
 
-      /** Error 应有错误信息 */
+      'sonarjs/cognitive-complexity': 'error',
+
       'unicorn/error-message': 'warn',
 
       /** 🔧移除不必要的 else 块 (if return 后不需要 else) */
