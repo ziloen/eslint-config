@@ -347,11 +347,6 @@ export const javascript: Config[] = [
         checkArrowFunctionBody: false,
       }],
 
-      /** 🔧`1`, `1.0`, `1.` 没有区别 */
-      'unicorn/no-zero-fractions': 'warn',
-
-      'unicorn/number-literal-case': 'warn',
-
       /** 🔧使用 `Array#flat()` 替代 `Array#concat()` */
       'unicorn/prefer-array-flat': 'warn',
 
