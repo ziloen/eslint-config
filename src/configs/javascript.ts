@@ -51,17 +51,14 @@ export const javascript: Config[] = [
       'block-scoped-var': 'error',
 
       /** 限制复杂度 */
-      complexity: 'error',
+      complexity: ['error', {
+        max: 20,
+        variant: 'modified',
+      }],
 
       /** 派生 class 必须要有 super() */
       'constructor-super': 'error',
 
-      /**
-       * 倾向使用全等 ===
-       *
-       * FIXME: 使用 always 时 autofix 可能导致语义改变，暂时沿用 'smart'，
-       * 如果可以取消 autofix，将 option 设置为 'always'
-       */
       eqeqeq: ['error', 'smart'],
 
       /** `a = a || b` 可以简写为 `a ||= b` */
@@ -230,6 +227,11 @@ export const javascript: Config[] = [
         skipBlankLines: true,
         skipComments: true,
       }],
+      'max-lines-per-function': ['warn', {
+        max: 200,
+        skipBlankLines: true,
+        skipComments: true,
+      }]
     },
   },
   {
@@ -244,6 +246,7 @@ export const javascript: Config[] = [
         skipBlankLines: true,
         skipComments: true,
       }],
+      'max-lines-per-function': 'off',
     },
   },
   {
@@ -251,6 +254,7 @@ export const javascript: Config[] = [
     files: ['**/*.d.ts'],
     rules: {
       'max-lines': 'off',
+      'max-lines-per-function': 'off'
     },
   },
   {
