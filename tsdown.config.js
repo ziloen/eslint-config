@@ -8,10 +8,10 @@ export default defineConfig({
   unbundle: false,
   minify: false,
   dts: {
-    oxc: true,
+    generator: 'oxc',
   },
   deps: {
-    skipNodeModulesBundle: true,
+    neverBundle: true,
   },
   report: {
     gzip: false,

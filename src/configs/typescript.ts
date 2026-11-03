@@ -110,8 +110,7 @@ export function typescript({
         // "@typescript-eslint/no-implied-eval": "error",
 
         /** 禁止 for 循环内声明的函数引用函数外变量 */
-        'no-loop-func': 'off',
-        '@typescript-eslint/no-loop-func': 'error',
+        'no-loop-func': 'error',
 
         /** 禁止 promise 错误用法 */
         '@typescript-eslint/no-misused-promises': [
