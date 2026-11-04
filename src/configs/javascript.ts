@@ -394,7 +394,9 @@ export const javascript: Config[] = [
       }],
 
       /** 🔧使用 if return 替代 if else (early return 模式) */
-      'unicorn/prefer-early-return': 'warn',
+      'unicorn/prefer-early-return': ['warn', {
+        maximumStatements: 3,
+      }],
 
       /** 🔧使用 Array#includes 代替 indexOf / some 代替存在性检查 */
       'unicorn/prefer-includes': 'warn',
