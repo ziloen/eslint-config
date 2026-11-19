@@ -1,5 +1,6 @@
 import eslintReact from '@eslint-react/eslint-plugin'
 import { defineConfig, type Config } from 'eslint/config'
+import { cwd } from 'node:process'
 import { noInvalidHtmlAttribute } from './no-invalid-html-attribute'
 import { typescript } from './typescript'
 
@@ -13,6 +14,18 @@ export function react(
 ): Config[] {
   return defineConfig(
     typescript(options),
+    {
+      name: 'react/jsx-type-information',
+      files: ['**/*.jsx'],
+      languageOptions: {
+        // no-leaked-conditional-rendering also needs type information in JSX.
+        parserOptions: {
+          project: options?.project ?? false,
+          projectService: !options?.project,
+          tsconfigRootDir: options?.tsconfigRootDir ?? cwd(),
+        },
+      },
+    },
     {
       name: 'react/override',
       files: ['**/*.jsx', '**/*.tsx'],
