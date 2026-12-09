@@ -28,12 +28,12 @@ export function typescript({
       : project
         ? { project }
         : {
-            projectService: {
-              allowDefaultProject: ['./*.js'],
-              defaultProject: './tsconfig.json',
-            },
-            tsconfigRootDir,
-          }
+          projectService: {
+            allowDefaultProject: ['./*.js'],
+            defaultProject: './tsconfig.json',
+          },
+          tsconfigRootDir,
+        }
 
   return defineConfig(
     javascript,
@@ -215,6 +215,9 @@ export function typescript({
          * ```
          */
         '@typescript-eslint/no-useless-default-assignment': ['warn'],
+
+        /** 🔒要求 enum 成员显式赋值，避免增删或调整成员顺序导致值发生变化 */
+        '@typescript-eslint/prefer-enum-initializers': 'error',
 
         /**
          *
