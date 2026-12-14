@@ -3,6 +3,7 @@ import * as regexpPlugin from 'eslint-plugin-regexp'
 import sonarjs from 'eslint-plugin-sonarjs'
 import { default as pluginUnicorn } from 'eslint-plugin-unicorn'
 import type { Config } from 'eslint/config'
+import { cssConfig, cssFiles } from './css'
 
 
 export const javascript: Config[] = [
@@ -40,9 +41,11 @@ export const javascript: Config[] = [
       '**/test-results',
     ],
   },
-  js.configs.recommended,
+  cssConfig,
+  { ...js.configs.recommended, ignores: cssFiles },
   {
     name: 'javascript/overrides',
+    ignores: cssFiles,
     rules: {
       /** 检查数组方法返回值 */
       'array-callback-return': ['error', { allowImplicit: true }],
@@ -259,6 +262,7 @@ export const javascript: Config[] = [
   },
   {
     name: 'javascript/plugins',
+    ignores: cssFiles,
     plugins: {
       // https://github.com/sindresorhus/eslint-plugin-unicorn
       unicorn: pluginUnicorn,
@@ -356,6 +360,9 @@ export const javascript: Config[] = [
 
       /** 🔧使用 `Array#flatMap()` 替代 `Array#concat().map()` */
       'unicorn/prefer-array-flat-map': 'warn',
+
+      /** 🔧将映射函数直接传给 `Array.from()` */
+      'unicorn/prefer-array-from-map': 'warn',
 
       /** 🔧使用 indexOf 代替简单查找 findIndex */
       'unicorn/prefer-array-index-of': 'warn',

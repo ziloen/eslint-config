@@ -3,6 +3,7 @@ import { defineConfig } from 'eslint/config'
 import { cwd } from 'node:process'
 import type { FlatConfig } from 'typescript-eslint'
 import tseslint from 'typescript-eslint'
+import { cssFiles } from './css'
 import { javascript } from './javascript'
 
 
@@ -37,11 +38,12 @@ export function typescript({
 
   return defineConfig(
     javascript,
-    tseslint.configs.strictTypeChecked,
     {
       name: 'typescript/type-checked/project',
+      ignores: cssFiles,
+      extends: [tseslint.configs.strictTypeChecked],
       languageOptions: { parserOptions },
-    } satisfies FlatConfig.Config,
+    },
     {
       name: 'typescript/overrides',
       files: ['**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts', '**/*.vue'],
@@ -298,6 +300,7 @@ export function typescript({
     },
     {
       name: 'typescript/off',
+      ignores: cssFiles,
       rules: {
         /** 🎨不限制只使用 interface 或者 type */
         '@typescript-eslint/consistent-type-definitions': 'off',

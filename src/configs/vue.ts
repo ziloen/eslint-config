@@ -1,7 +1,8 @@
 import { default as pluginVue } from 'eslint-plugin-vue'
-import type { Config } from 'eslint/config'
+import { defineConfig, type Config } from 'eslint/config'
 import { cwd } from 'node:process'
 import tseslint from 'typescript-eslint'
+import { cssFiles } from './css'
 import { typescript } from './typescript'
 
 export function vue({
@@ -11,9 +12,13 @@ export function vue({
   project?: string | string[] | true
   tsconfigRootDir?: string
 } = {}): Config[] {
-  return [
-    ...typescript({ project, tsconfigRootDir }),
-    ...pluginVue.configs['flat/essential'],
+  return defineConfig(
+    typescript({ project, tsconfigRootDir }),
+    {
+      name: 'vue/essential',
+      ignores: cssFiles,
+      extends: [pluginVue.configs['flat/essential']],
+    },
     {
       name: 'vue/overrides',
       files: ['**/*.vue'],
@@ -37,5 +42,5 @@ export function vue({
         'vue/singleline-html-element-content-newline': 'off',
       },
     },
-  ]
+  )
 }
