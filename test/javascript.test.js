@@ -3,6 +3,20 @@ import { createRuleTest } from './test-rule.js'
 
 const testRule = createRuleTest(javascript)
 
+for (const extension of ['js', 'mjs', 'cjs']) {
+  testRule(`src/example.${extension}`, 'max-lines', {
+    severity: 1,
+    invalid: 'run()\n'.repeat(601),
+    valid: 'run()\n'.repeat(600),
+  })
+
+  testRule(`src/example.test.${extension}`, 'max-lines', {
+    severity: 1,
+    invalid: 'run()\n'.repeat(1501),
+    valid: 'run()\n'.repeat(1500),
+  })
+}
+
 testRule('example.js', 'no-debugger', {
   severity: 2,
   invalid: 'function run() { debugger; return 1 }',

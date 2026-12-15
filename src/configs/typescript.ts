@@ -4,9 +4,7 @@ import { cwd } from 'node:process'
 import type { FlatConfig } from 'typescript-eslint'
 import tseslint from 'typescript-eslint'
 import { cssFiles } from './css'
-import { javascript } from './javascript'
-
-
+import { javascript, scriptExtensions } from './javascript'
 
 let loaded = false
 
@@ -30,7 +28,7 @@ export function typescript({
         ? { project }
         : {
           projectService: {
-            allowDefaultProject: ['./*.js'],
+            allowDefaultProject: ['./*.{js,mjs,cjs}'],
             defaultProject: './tsconfig.json',
           },
           tsconfigRootDir,
@@ -46,7 +44,7 @@ export function typescript({
     },
     {
       name: 'typescript/overrides',
-      files: ['**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts', '**/*.vue'],
+      files: [`**/*.${scriptExtensions}`, '**/*.vue'],
       languageOptions: {
         parser: tseslint.parser,
         sourceType: 'module',
@@ -65,16 +63,9 @@ export function typescript({
         /** 分离 type import */
         '@typescript-eslint/consistent-type-imports': 'warn',
 
-        /** 🎨不限制只使用 interface 或者 type */
-        '@typescript-eslint/consistent-type-definitions': 'off',
-
         /** 可选参数必须放在最后 */
         'default-param-last': 'off',
         '@typescript-eslint/default-param-last': 'error',
-
-        /** 🎨不强制使用 `.`(点) 来访问属性 */
-        'dot-notation': 'off',
-        '@typescript-eslint/dot-notation': 'off',
 
         /** 🔒禁止使用 void 函数的返回值 ("off" 因为 return voidExpression() 这种缩写 { voidExpress(); return }  也会报错) */
         '@typescript-eslint/no-confusing-void-expression': [
@@ -85,13 +76,6 @@ export function typescript({
         ],
 
         '@typescript-eslint/no-deprecated': 'off',
-
-        /** 不允许 class 有重复的成员 (TypeScript 已检查，禁用此规则) */
-        'no-dupe-class-members': 'off',
-        '@typescript-eslint/no-dupe-class-members': 'off',
-
-        /** 🎨允许空函数 */
-        '@typescript-eslint/no-empty-function': 'off',
 
         /** ✅允许显式 any */
         '@typescript-eslint/no-explicit-any': 'off',
@@ -123,19 +107,8 @@ export function typescript({
           },
         ],
 
-        /** ✅禁止超出精度范围的数字 */
-        // 'no-loss-of-precision': 'off',
-        // '@typescript-eslint/no-loss-of-precision': 'error',
-
-        /** 🔒不允许扩散非对象 `{...[]}`、`{...new Map}` 等错误用法 */
-        '@typescript-eslint/no-misused-spread': 'error',
-
         /** 允许非空断言 */
         '@typescript-eslint/no-non-null-assertion': 'off',
-
-        /** 允许 TypeScript 重载声明 */
-        'no-redeclare': 'off',
-        '@typescript-eslint/no-redeclare': ['error'],
 
         /** ✅禁止冗余类型定义 */
         '@typescript-eslint/no-redundant-type-constituents': 'warn',
@@ -159,7 +132,6 @@ export function typescript({
         ],
 
         /** 🔒Disallow throwing literals as exceptions. */
-        'no-throw-literal': 'off',
         '@typescript-eslint/only-throw-error': [
           'error',
           {
@@ -167,9 +139,6 @@ export function typescript({
             allowThrowingUnknown: false,
           },
         ],
-
-        /** 禁用默认`no-undef`，eslint 不会检查`*.d.ts`，导致误报全局变量与类型不存在 */
-        'no-undef': 'off',
 
         /**
          * 🔒不必要的条件判断
@@ -190,11 +159,7 @@ export function typescript({
          */
         '@typescript-eslint/no-unnecessary-type-assertion': 'off',
 
-        /** `-` 只允许 number | bigint */
-        '@typescript-eslint/no-unsafe-unary-minus': 'error',
-
         /** 警告未使用的表达式 */
-        'no-unused-expressions': 'off',
         '@typescript-eslint/no-unused-expressions': [
           'warn',
           {
@@ -204,7 +169,6 @@ export function typescript({
         ],
 
         /** 允许未使用变量 */
-        'no-unused-vars': 'off',
         '@typescript-eslint/no-unused-vars': 'off',
 
         /**
@@ -221,9 +185,6 @@ export function typescript({
         /** 🔒要求 enum 成员显式赋值，避免增删或调整成员顺序导致值发生变化 */
         '@typescript-eslint/prefer-enum-initializers': 'error',
 
-        /**
-         *
-         */
         '@typescript-eslint/prefer-nullish-coalescing': [
           'warn',
           {
@@ -237,35 +198,6 @@ export function typescript({
         ],
 
         /**
-         * 使用可选链`a?.b`替代`a && a.b`
-         *
-         * FIXME:
-         * ```ts
-         * if (!a || !a.b)
-         * //  ^ 也会被要求改成 ?.，降低可读性，且无配置，故关闭
-         * ```
-         */
-        '@typescript-eslint/prefer-optional-chain': 'off',
-
-        /**
-         * 🔒 要求 Promise reject 时传入 Error 对象
-         */
-        'prefer-promise-reject-errors': 'off',
-        '@typescript-eslint/prefer-promise-reject-errors': 'error',
-
-        /**
-         * 🔧返回 promise 的函数必须有 async 关键字
-         *
-         * 不写也行，不限制此偏好，故关闭
-         */
-        '@typescript-eslint/promise-function-async': [
-          'off',
-          {
-            checkArrowFunctions: false,
-          },
-        ],
-
-        /**
          * 数组排序需显式指明排序方法，默认行为可能并不是想要的结果
          * ```ts
          * [1, 2, 3, 10, 20, 30].sort(); //→ [1, 10, 2, 20, 3, 30]
@@ -273,7 +205,6 @@ export function typescript({
          */
         '@typescript-eslint/require-array-sort-compare': ['error'],
 
-        'require-await': 'off',
         '@typescript-eslint/require-await': 'off',
 
         /** ✅模板字符串只允许数字字符串 */
@@ -295,56 +226,16 @@ export function typescript({
     },
     {
       name: 'typescript/disable-js-type-check',
-      files: ['**/*.js', '**/*.jsx'],
+      files: ['**/*.{js,mjs,cjs,jsx}'],
       extends: [tseslint.configs.disableTypeChecked],
-    },
-    {
-      name: 'typescript/off',
-      ignores: cssFiles,
-      rules: {
-        /** 🎨不限制只使用 interface 或者 type */
-        '@typescript-eslint/consistent-type-definitions': 'off',
-
-        /** 可选参数必须放在最后 */
-        'default-param-last': 'off',
-        '@typescript-eslint/default-param-last': 'error',
-
-        /** 🎨不强制使用 `.`(点) 来访问属性 */
-        'dot-notation': 'off',
-        '@typescript-eslint/dot-notation': 'off',
-
-        /** 不允许 class 有重复的成员 (TypeScript 已检查，禁用此规则) */
-        'no-dupe-class-members': 'off',
-        '@typescript-eslint/no-dupe-class-members': 'off',
-
-        /** 🎨允许空函数 */
-        '@typescript-eslint/no-empty-function': 'off',
-
-        /** 允许非空断言 */
-        '@typescript-eslint/no-non-null-assertion': 'off',
-
-        /** 允许未使用变量 */
-        'no-unused-vars': 'off',
-        '@typescript-eslint/no-unused-vars': 'off',
-
-        /** 禁用默认`no-undef`，eslint 不会检查`*.d.ts`，导致误报全局变量与类型不存在 */
-        'no-undef': 'off',
-
-        'require-await': 'off',
-        '@typescript-eslint/require-await': 'off',
-      },
     },
     {
       name: 'typescript/dts-overrides',
       files: ['**/*.d.ts'],
       rules: {
         'no-var': 'off',
-        '@typescript-eslint/ban-types': 'off',
         '@typescript-eslint/consistent-type-imports': 'off',
         '@typescript-eslint/no-empty-object-type': 'off',
-        '@typescript-eslint/no-invalid-void-type': 'off',
-        /** 允许在 d.ts 中重复声明 interface + var */
-        '@typescript-eslint/no-redeclare': 'off',
       },
     },
   )

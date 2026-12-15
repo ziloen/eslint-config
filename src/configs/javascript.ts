@@ -5,6 +5,7 @@ import { default as pluginUnicorn } from 'eslint-plugin-unicorn'
 import type { Config } from 'eslint/config'
 import { cssConfig, cssFiles } from './css'
 
+export const scriptExtensions = '{js,mjs,cjs,jsx,ts,mts,cts,tsx}'
 
 export const javascript: Config[] = [
   {
@@ -59,9 +60,6 @@ export const javascript: Config[] = [
         variant: 'modified',
       }],
 
-      /** 派生 class 必须要有 super() */
-      'constructor-super': 'error',
-
       eqeqeq: ['error', 'smart'],
 
       /** `a = a || b` 可以简写为 `a ||= b` */
@@ -91,9 +89,6 @@ export const javascript: Config[] = [
       /** 别用 */
       'no-caller': 'error',
 
-      /** 错误使用 */
-      'no-constant-binary-expression': 'error',
-
       /**
        * console.log使用后删除
        */
@@ -104,14 +99,21 @@ export const javascript: Config[] = [
       /** `constructor` 中不应有返回值(允许作为控制流使用) */
       'no-constructor-return': 'warn',
 
+      /** 已由 TypeScript 检查 */
+      'no-dupe-class-members': 'off',
+
       /** 允许空函数声明 */
       'no-empty': 'off',
 
+      'no-empty-pattern': ['error', {
+        /**
+         * 允许 `context: async ({}, use) => {}` 这种空解构作为参数
+         */
+        allowObjectPatternsAsParameters: true,
+      }],
+
       /** 禁止使用 eval */
       'no-eval': 'warn',
-
-      /** @deprecated handled by formatter */
-      'no-extra-semi': 'off',
 
       /** 防止`switch case`忘写`break` */
       'no-fallthrough': ['error', {
@@ -124,8 +126,6 @@ export const javascript: Config[] = [
        * TS 已检查 constructor，故关闭
        */
       'no-new-native-nonconstructor': 'off',
-      /** @deprecated deprecated in V9 */
-      'no-new-symbol': 'off',
 
       /**
        * Promise 内 return 没有意义，使用 resolve 或 reject
@@ -156,9 +156,6 @@ export const javascript: Config[] = [
         selector: "ImportDeclaration:not([phase='defer']):not([importKind='type']) > ImportNamespaceSpecifier",
         message: 'Use named imports instead of value namespace imports. If namespace reflection is required (e.g. Object.keys(namespace)), disable this rule locally.',
       }],
-
-      /** @deprecated 禁止不必要的 await */
-      'no-return-await': 'off',
 
       /** 交由 TS 处理 */
       'no-undef': 'off',
@@ -222,7 +219,7 @@ export const javascript: Config[] = [
   },
   {
     name: 'javascript/max-lines',
-    files: ['**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts'],
+    files: [`**/*.${scriptExtensions}`],
     rules: {
       /** 文件最大行数 */
       'max-lines': ['warn', {
@@ -240,8 +237,8 @@ export const javascript: Config[] = [
   {
     name: 'javascript/max-lines/test',
     files: [
-      '**/*.{test,spec}.{js,jsx,ts,tsx,mts,cts}',
-      '**/{test,tests,__tests__}/**/*.{js,jsx,ts,tsx,mts,cts}',
+      `**/*.{test,spec}.${scriptExtensions}`,
+      `**/{test,tests,__tests__}/**/*.${scriptExtensions}`,
     ],
     rules: {
       'max-lines': ['warn', {
@@ -348,7 +345,7 @@ export const javascript: Config[] = [
       /**
        * 🔧去除多余的 undefined
        *
-       * `() => undefined` 时需要显示返回 `undefined`, 也会被警告且无法关闭，故禁用
+       * `() => undefined` 时需要显式返回 `undefined`, 也会被警告且无法关闭，故禁用
        */
       'unicorn/no-useless-undefined': ['off', {
         checkArguments: false,
