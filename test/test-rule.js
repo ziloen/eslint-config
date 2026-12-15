@@ -19,6 +19,7 @@ export function createRuleTest(config) {
   /** @type {ESLint.Options} */
   const options = {
     cwd: join(import.meta.dirname, 'fixtures'),
+    // Prevent the repository's eslint.config.js from masking missing rules.
     overrideConfigFile: true,
     overrideConfig: config,
   }
