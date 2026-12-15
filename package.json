@@ -6,11 +6,11 @@
   "type": "module",
   "scripts": {
     "build": "tsdown",
-    "test": "pnpm build && node --test test/rules.test.js",
+    "test": "pnpm build && node --test \"test/*.test.js\"",
     "inspect": "pnpm dlx @eslint/config-inspector@latest",
     "prepack": "tsdown --minify",
     "release": "bumpp --commit --no-push && pnpm publish",
-    "lint": "cross-env TIMING=50 eslint ."
+    "lint": "cross-env-shell TIMING=50 \"eslint .\""
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -29,7 +29,7 @@
     "eslint-cssicorn": "^0.3.0",
     "eslint-plugin-regexp": "^3.3.3",
     "eslint-plugin-sonarjs": "^4.2.3",
-    "eslint-plugin-unicorn": "^81.0.1",
+    "eslint-plugin-unicorn": "^81.0.2",
     "eslint-plugin-vue": "^10.13.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0"

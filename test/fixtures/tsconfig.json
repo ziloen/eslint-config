@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowJs": true,
+    "jsx": "react-jsx",
+    "noEmit": true
+  },
+  // lintText supplies the contents. A glob would only find files on disk.
+  // In CI the project service only sees the first virtual file opened per process.
+  // Keep each typed file in its own *.test.js, including JSX and TSX.
+  "files": ["example.ts", "View.jsx", "App.tsx", "Panel.vue"]
+}
