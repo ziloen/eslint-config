@@ -5,12 +5,29 @@ import { tailwind4 } from 'tailwind-csstree'
 
 export const cssFiles: string[] = ['**/*.css']
 
+// Remove once @eslint/css-tree forwards allowNestedRules for @supports.
+// https://github.com/eslint/csstree/issues/175
+const customSyntax: typeof tailwind4 = defaults => {
+  const syntax = tailwind4(defaults)
+  syntax.atrule.supports = {
+    parse: {
+      prelude() {
+        return this.createSingleNodeList(this.Condition('supports'))
+      },
+      block(...args) {
+        return this.Block(...args)
+      },
+    },
+  }
+  return syntax
+}
+
 export const cssConfig: Config = {
   name: 'css/overrides',
   files: cssFiles,
   plugins: { css, cssicorn },
   language: 'css/css',
-  languageOptions: { customSyntax: tailwind4 },
+  languageOptions: { customSyntax },
   rules: {
     'css/no-invalid-at-rule-placement': 'error',
     'css/no-invalid-named-grid-areas': 'error',

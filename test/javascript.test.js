@@ -54,6 +54,12 @@ testRule('layout.css', 'css/no-invalid-at-rule-placement', {
   valid: '@import "theme.css";\n.card { display: grid }',
 })
 
+testRule('supports.css', 'cssicorn/no-redundant-nested-style-rules', {
+  severity: 1,
+  invalid: 'select { @supports (appearance: base-select) { & { appearance: base-select } } }',
+  valid: 'select { @supports (appearance: base-select) { &, &::picker(select) { appearance: base-select } } }',
+})
+
 testRule('layout.css', 'cssicorn/prefer-media-feature-range-syntax', {
   severity: 1,
   invalid: '@media (min-width: 768px) { .card { display: grid } }',
