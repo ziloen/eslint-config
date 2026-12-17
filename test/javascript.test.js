@@ -48,9 +48,23 @@ testRule('example.js', 'sonarjs/cognitive-complexity', {
   valid: 'function run(a, b, c, d, e) { if (a) if (b) if (c) if (d) if (e) return 1 }',
 })
 
+testRule('layout.css', 'css/no-invalid-at-rule-placement', {
+  severity: 2,
+  invalid: '.card { display: grid }\n@import "theme.css";',
+  valid: '@import "theme.css";\n.card { display: grid }',
+})
+
 testRule('layout.css', 'cssicorn/prefer-media-feature-range-syntax', {
   severity: 1,
   invalid: '@media (min-width: 768px) { .card { display: grid } }',
   valid: '@media (width >= 768px) { .card { display: grid } }',
+  fix: true,
+})
+
+const theme = '@theme { --color-*: initial; --color-brand: #123456; }'
+testRule('tailwind.css', 'cssicorn/prefer-media-feature-range-syntax', {
+  severity: 1,
+  invalid: `${theme}\n@media (min-width: 768px) { .card { @apply hover:bg-brand; } }`,
+  valid: `${theme}\n@media (width >= 768px) { .card { @apply hover:bg-brand; } }`,
   fix: true,
 })
